@@ -8,7 +8,6 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
-import { ProductsModule } from './modules/products/products.module';
 import { HealthModule } from './modules/health/health.module';
 import { CustomLoggerService } from './shared/services/logger.service';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
@@ -30,13 +29,14 @@ import { API_CONFIG } from './shared/constants';
     CacheModule.registerAsync({
       useFactory: cacheConfig,
     }),
-    ThrottlerModule.forRoot([{
-      ttl: API_CONFIG.THROTTLE_TTL * 1000,
-      limit: API_CONFIG.THROTTLE_LIMIT,
-    }]),
+    ThrottlerModule.forRoot([
+      {
+        ttl: API_CONFIG.THROTTLE_TTL * 1000,
+        limit: API_CONFIG.THROTTLE_LIMIT,
+      },
+    ]),
     AuthModule,
     UsersModule,
-    ProductsModule,
     HealthModule,
   ],
   controllers: [AppController],

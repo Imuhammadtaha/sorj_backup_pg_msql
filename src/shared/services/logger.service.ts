@@ -1,10 +1,10 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Injectable, Logger, LoggerService } from '@nestjs/common';
 import { WinstonModule } from 'nest-winston';
 import * as winston from 'winston';
 
 @Injectable()
 export class CustomLoggerService extends Logger {
-  private readonly winstonLogger: winston.Logger;
+  private readonly winstonLogger: LoggerService;
 
   constructor() {
     super();
@@ -22,25 +22,35 @@ export class CustomLoggerService extends Logger {
             winston.format.simple(),
           ),
         }),
-        new winston.transports.File({ filename: 'logs/error.log', level: 'error' }),
+        new winston.transports.File({
+          filename: 'logs/error.log',
+          level: 'error',
+        }),
         new winston.transports.File({ filename: 'logs/combined.log' }),
       ],
     });
   }
 
   log(message: string, context?: string) {
-    this.winstonLogger.info(message, { context });
+    this.winstonLogger.log(message, context);
   }
 
   error(message: string, trace?: string, context?: string) {
-    this.winstonLogger.error(message, { trace, context });
+    this.winstonLogger.error(message, trace, context);
   }
 
   warn(message: string, context?: string) {
-    this.winstonLogger.warn(message, { context });
+    this.winstonLogger.warn(message, context);
   }
 
   debug(message: string, context?: string) {
-    this.winstonLogger.debug(message, { context });
+    const maybeAnyLogger = this.winstonLogger as unknown as {
+      debug?: (message: string, context?: string) => void;
+    };
+    if (typeof maybeAnyLogger.debug === 'function') {
+      maybeAnyLogger.debug(message, context);
+    } else {
+      super.debug(message, context);
+    }
   }
 }
