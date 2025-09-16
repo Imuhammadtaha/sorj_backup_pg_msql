@@ -16,6 +16,7 @@ import databaseConfig from './config/database.config';
 import jwtConfig from './config/jwt.config';
 import cacheConfig from './config/cache.config';
 import { API_CONFIG } from './shared/constants';
+import { ProductsModule } from './modules/products/products.module';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { API_CONFIG } from './shared/constants';
     AuthModule,
     UsersModule,
     HealthModule,
+    ProductsModule,
   ],
   controllers: [AppController],
   providers: [
