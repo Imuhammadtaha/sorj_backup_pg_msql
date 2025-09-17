@@ -17,6 +17,7 @@ import jwtConfig from './config/jwt.config';
 import cacheConfig from './config/cache.config';
 import { API_CONFIG } from './shared/constants';
 import { ProductsModule } from './modules/products/products.module';
+import { ReviewsModule } from './modules/reviews/reviews.module';
 
 @Module({
   imports: [
@@ -40,6 +41,7 @@ import { ProductsModule } from './modules/products/products.module';
     UsersModule,
     HealthModule,
     ProductsModule,
+    ReviewsModule,
   ],
   controllers: [AppController],
   providers: [

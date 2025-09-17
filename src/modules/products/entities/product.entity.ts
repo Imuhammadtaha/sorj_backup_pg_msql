@@ -1,9 +1,11 @@
+import { Reviews } from 'src/modules/reviews/entities/review.entity';
 import {
   Entity,
   Column,
   PrimaryGeneratedColumn,
   CreateDateColumn,
   UpdateDateColumn,
+  OneToMany,
 } from 'typeorm';
 
 @Entity('products')
@@ -20,8 +22,11 @@ export class Product {
   @Column('text', { array: true })
   productImageURL: string[];
 
+  @Column('decimal', { precision: 10, scale: 2, nullable: false })
+  discountedPrice: number;
+
   @Column('decimal', { precision: 10, scale: 2 })
-  price: number;
+  originalPrice: number;
 
   @Column({
     type: 'enum',
@@ -50,12 +55,18 @@ export class Product {
   @UpdateDateColumn()
   updatedAt: Date;
 
-  @Column()
-  material: string;
+  @Column('text', { array: true })
+  materialOptions: string[];
 
-  @Column()
-  color: string;
+  @Column('int', { default: 0 })
+  soldCount: number;
+
+  @Column('text', { array: true })
+  colorOptions: string[];
 
   @Column('decimal')
   weight: number;
+
+  @OneToMany(() => Reviews, (review) => review.product)
+  reviews: Reviews[];
 }
