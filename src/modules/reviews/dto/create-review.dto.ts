@@ -2,9 +2,9 @@ import {
   IsNotEmpty,
   IsNumber,
   IsString,
-  MaxLength,
-  MinLength,
   IsUUID,
+  Min,
+  Max,
 } from 'class-validator';
 
 export class CreateReviewDto {
@@ -16,8 +16,8 @@ export class CreateReviewDto {
 
   @IsNumber()
   @IsNotEmpty()
-  @MinLength(1)
-  @MaxLength(5)
+  @Min(1)
+  @Max(5)
   rating: number;
 
   @IsString()

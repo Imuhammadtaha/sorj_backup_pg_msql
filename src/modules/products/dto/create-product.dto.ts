@@ -1,4 +1,12 @@
-import { IsString, IsNumber, IsOptional, IsEmpty, IsIn } from 'class-validator';
+import {
+  IsString,
+  IsNumber,
+  IsOptional,
+  IsIn,
+  IsArray,
+  ArrayNotEmpty,
+  IsEmpty,
+} from 'class-validator';
 
 export class CreateProductDto {
   @IsString()
@@ -7,12 +15,17 @@ export class CreateProductDto {
   @IsString()
   description: string;
 
-  @IsOptional()
+  @IsArray()
   @IsString({ each: true })
+  @ArrayNotEmpty()
   productImageURL: string[];
 
-  @IsNumber({ allowInfinity: false, allowNaN: false })
-  price: number;
+  @IsNumber()
+  discountedPrice: number;
+
+  @IsNumber()
+  @IsOptional()
+  originalPrice?: number;
 
   @IsIn([
     'basin',
@@ -26,12 +39,29 @@ export class CreateProductDto {
   ])
   type: string;
 
-  @IsNumber({ allowInfinity: false, allowNaN: false })
+  @IsNumber()
   quantity: number;
 
   @IsString()
   categoryId: string;
 
+  @IsArray()
+  @IsString({ each: true })
+  @ArrayNotEmpty()
+  materialOptions: string[];
+
+  @IsArray()
+  @IsString({ each: true })
+  @ArrayNotEmpty()
+  colorOptions: string[];
+
+  @IsNumber()
+  weight: number;
+
+  // Auto-generated fields → client se allow nahi
   @IsEmpty()
   createdAt?: Date;
+
+  @IsEmpty()
+  updatedAt?: Date;
 }
