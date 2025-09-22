@@ -53,6 +53,19 @@ export class ReviewsService {
     return reviews;
   }
 
+  async findById(id: string): Promise<Reviews> {
+    const review = await this.reviewRepo.findOne({
+      where: { id },
+      relations: ['product'],
+    });
+
+    if (!review) {
+      throw new NotFoundException(`Review with id = ${id} not found`);
+    }
+
+    return review;
+  }
+
   async delete(id: string): Promise<void> {
     const result = await this.reviewRepo.delete(id);
     if (result.affected === 0) {

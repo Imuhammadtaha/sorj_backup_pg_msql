@@ -25,6 +25,11 @@ export class ReviewsController {
     return this.revService.findByProduct(productId);
   }
 
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.revService.findById(id);
+  }
+
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.revService.delete(id);

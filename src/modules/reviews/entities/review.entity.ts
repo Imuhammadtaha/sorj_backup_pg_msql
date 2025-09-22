@@ -30,6 +30,6 @@ export class Reviews {
   @CreateDateColumn()
   createdAt: Date;
 
-  @Column()
+  @Column({ nullable: true })
   userId: string;
 }

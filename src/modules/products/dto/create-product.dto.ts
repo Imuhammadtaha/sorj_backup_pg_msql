@@ -58,7 +58,6 @@ export class CreateProductDto {
   @IsNumber()
   weight: number;
 
-  // Auto-generated fields → client se allow nahi
   @IsEmpty()
   createdAt?: Date;
 
